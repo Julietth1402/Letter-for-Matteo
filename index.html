@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A letter for you</title>
+<title>A letter for you ♡</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
 
@@ -24,7 +25,7 @@ body {
   background: #F8EEF0;
   color: #805563;
   font-family: 'Josefin Sans', sans-serif;
-  padding: 25px 15px;
+  padding: 35px 15px;
 }
 
 .container {
@@ -74,54 +75,88 @@ h1 {
   box-shadow: 0 14px 35px #80556320;
 }
 
-/* Carta dentro del sobre */
+/* MOVIMIENTO */
+
+.envelope-area.shake {
+  animation: gentleShake .55s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% {
+    transform: translateX(0) rotate(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-.5deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(.5deg);
+  }
+}
+
+/* CARTA HORIZONTAL */
 
 .letter {
   position: absolute;
   z-index: 2;
-  left: 7%;
-  width: 86%;
-  height: 90%;
-  bottom: 5%;
-  padding: 22px 15px;
+  left: 50%;
+  top: 50%;
+  width: min(390px, 94vw);
+  min-height: 225px;
+  height: auto;
+  padding: 22px 25px;
   background: #FFF9F2;
   border: 1px solid #E8DCD5;
-  transition: transform 1s ease, opacity .8s ease;
+  box-shadow: 0 12px 30px #80556325;
   opacity: 0;
-  overflow: hidden;
+  visibility: hidden;
+  transform: translate(-50%, -40%) scale(.88);
+  transition:
+    opacity .7s ease,
+    transform .9s cubic-bezier(.2,.8,.2,1),
+    visibility .7s;
+  overflow: visible;
+  text-align: left;
 }
 
 .letter.show {
+  z-index: 8;
   opacity: 1;
-  transform: translateY(-175px);
-  height: auto;
-  min-height: 260px;
-  overflow: visible;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .letter h2 {
   font-family: 'Allura', cursive;
-  font-size: 31px;
+  font-size: 30px;
+  font-weight: normal;
   color: #B98291;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.letter p {
+.letter .dedication {
   font-family: 'Allura', cursive;
-  font-size: 23px;
-  line-height: 1.5;
+  font-size: 20px;
+  line-height: 1.35;
   color: #805563;
   white-space: pre-line;
-  text-align: left;
 }
 
 .letter .signature {
   margin-top: 15px;
   text-align: right;
-  font-size: 27px;
+  font-family: 'Allura', cursive;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #B98291;
 }
 
-/* Solapa */
+/* SOLAPA */
 
 .flap {
   position: absolute;
@@ -138,14 +173,20 @@ h1 {
   z-index: 1;
 }
 
-/* Parte frontal */
+/* FRENTE DEL SOBRE */
 
 .front {
   position: absolute;
   z-index: 4;
   inset: 0;
   background: #E8C8CE;
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    50% 55%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
   pointer-events: none;
 }
 
@@ -154,10 +195,14 @@ h1 {
   position: absolute;
   inset: 0;
   background: #DDB8C1;
-  clip-path: polygon(0 100%, 50% 55%, 100% 100%);
+  clip-path: polygon(
+    0 100%,
+    50% 55%,
+    100% 100%
+  );
 }
 
-/* Sello */
+/* SELLO */
 
 .seal {
   position: absolute;
@@ -181,13 +226,10 @@ h1 {
 .seal.removed {
   opacity: 0;
   transform: translate(-50%, -50%) scale(1.8);
+  pointer-events: none;
 }
 
-/* Interacción */
-
-.envelope-area.done {
-  cursor: default;
-}
+/* INDICACIONES */
 
 .counter {
   font-size: 11px;
@@ -210,9 +252,36 @@ h1 {
   font-size: 22px;
 }
 
+/* CELULARES */
+
 @media (max-width: 400px) {
-  .letter.show {
-    transform: translateY(-155px);
+  .letter {
+    width: 94vw;
+    padding: 18px 16px;
+  }
+
+  .letter .dedication {
+    font-size: 18px;
+  }
+
+  .letter h2 {
+    font-size: 27px;
+  }
+
+  .letter .signature {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-area.shake {
+    animation: none;
+  }
+
+  .letter,
+  .flap,
+  .seal {
+    transition-duration: .01ms;
   }
 }
 </style>
@@ -227,7 +296,9 @@ h1 {
   <h1>A letter for you</h1>
 
   <p class="instruction">
-    Hay algo que quiero contarte...<br>
+    Un pequeño fragmento de mi amor plasmado
+    en palabras que salen de mi corazón...
+    <br><br>
     Pero primero tendrás que abrirlo.
   </p>
 
@@ -237,23 +308,20 @@ h1 {
     <div class="envelope" id="envelope">
 
       <div class="letter" id="letter">
-        <h2>Para mi querido Matteo,</h2>
 
-        <p id="letterText">Hay tantas cosas que quisiera decirte,
-tantos recuerdos que guardar y palabras
-que todavía me cuesta encontrar.
+        <h2>Para mi amado Matteo,</h2>
 
-Gracias por formar parte de mis días
-y por acompañarme en este año.
+        <p class="dedication">Me siento dichosa de haberte conocido. Cada noche al dormir y cada mañana al despertar no puedo evitar sentirme afortunada de que seas para mí.
 
-Deseo que el nuevo comienzo nos
-encuentre con muchos sueños por cumplir
-y momentos por compartir.</p>
+El año culmina y te amo incluso más que al inicio, pero menos que los días que aún nos faltan por vivir juntos.
+
+Te amo, Matteo. Te amo, te deseo y te necesito como el aire para respirar.</p>
 
         <p class="signature">
-          Con todo mi cariño,<br>
-          Juliett ♡
+          Con todo mi amor,<br>
+          Julietth, la musa de tus versos. ♡
         </p>
+
       </div>
 
       <div class="flap"></div>
@@ -283,33 +351,40 @@ function openEnvelope() {
 
   step++;
 
+  const area = document.getElementById("envelopeArea");
   const envelope = document.getElementById("envelope");
   const seal = document.getElementById("seal");
   const letter = document.getElementById("letter");
   const message = document.getElementById("message");
   const counter = document.getElementById("counter");
-  const area = document.getElementById("envelopeArea");
+
+  // Sacudida suave al tocar el sobre
+  area.classList.remove("shake");
+  void area.offsetWidth;
+  area.classList.add("shake");
 
   counter.textContent = "0" + step + " / 03";
 
   if (step === 1) {
     seal.classList.add("removed");
-    message.textContent = "El sello ya no guarda el secreto...";
+    message.textContent =
+      "El sello ya no guarda el secreto...";
   }
 
   if (step === 2) {
     envelope.classList.add("open");
-    message.textContent = "Hay algo esperando dentro.";
+    message.textContent =
+      "Hay algo esperando dentro.";
   }
 
   if (step === 3) {
     letter.classList.add("show");
-    message.textContent = "Una pequeña carta, escrita para ti.";
-    area.classList.add("done");
+    message.textContent =
+      "Una pequeña carta, escrita para ti.";
+    area.style.cursor = "default";
   }
 }
 </script>
 
 </body>
 </html>
-
