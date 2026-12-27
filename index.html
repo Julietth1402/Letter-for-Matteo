@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A letter for you</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background: #F8EEF0;
+  color: #805563;
+  font-family: 'Josefin Sans', sans-serif;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #B98291;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 8vw, 48px);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.instruction {
+  font-size: 13px;
+  color: #967782;
+  line-height: 1.8;
+  margin-bottom: 55px;
+}
+
+/* SOBRE */
+
+.envelope-area {
+  position: relative;
+  width: min(320px, 85vw);
+  height: 215px;
+  margin: 0 auto 35px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #E8C8CE;
+  border-radius: 5px;
+  box-shadow: 0 14px 35px #80556320;
+}
+
+/* Carta dentro del sobre */
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  width: 86%;
+  height: 90%;
+  bottom: 5%;
+  padding: 22px 15px;
+  background: #FFF9F2;
+  border: 1px solid #E8DCD5;
+  transition: transform 1s ease, opacity .8s ease;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateY(-175px);
+  height: auto;
+  min-height: 260px;
+  overflow: visible;
+}
+
+.letter h2 {
+  font-family: 'Allura', cursive;
+  font-size: 31px;
+  color: #B98291;
+  margin-bottom: 12px;
+}
+
+.letter p {
+  font-family: 'Allura', cursive;
+  font-size: 23px;
+  line-height: 1.5;
+  color: #805563;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.letter .signature {
+  margin-top: 15px;
+  text-align: right;
+  font-size: 27px;
+}
+
+/* Solapa */
+
+.flap {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: #D9AEB9;
+  clip-path: polygon(0 0, 100% 0, 50% 57%);
+  transform-origin: top center;
+  transition: transform .8s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Parte frontal */
+
+.front {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #E8C8CE;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #DDB8C1;
+  clip-path: polygon(0 100%, 50% 55%, 100% 100%);
+}
+
+/* Sello */
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #B98291;
+  color: #FFF9F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  box-shadow: 0 3px 8px #80556330;
+  transition: opacity .5s, transform .5s;
+}
+
+.seal.removed {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.8);
+}
+
+/* Interacción */
+
+.envelope-area.done {
+  cursor: default;
+}
+
+.counter {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #B98291;
+  margin-bottom: 15px;
+}
+
+.message {
+  font-size: 13px;
+  color: #967782;
+  min-height: 22px;
+  line-height: 1.7;
+}
+
+.small-note {
+  margin-top: 35px;
+  font-family: 'Allura', cursive;
+  color: #B98291;
+  font-size: 22px;
+}
+
+@media (max-width: 400px) {
+  .letter.show {
+    transform: translateY(-155px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="subtitle">A little surprise for you</div>
+
+  <h1>A letter for you</h1>
+
+  <p class="instruction">
+    Hay algo que quiero contarte...<br>
+    Pero primero tendrás que abrirlo.
+  </p>
+
+  <div class="envelope-area" id="envelopeArea"
+       onclick="openEnvelope()">
+
+    <div class="envelope" id="envelope">
+
+      <div class="letter" id="letter">
+        <h2>Para mi querido Matteo,</h2>
+
+        <p id="letterText">Hay tantas cosas que quisiera decirte,
+tantos recuerdos que guardar y palabras
+que todavía me cuesta encontrar.
+
+Gracias por formar parte de mis días
+y por acompañarme en este año.
+
+Deseo que el nuevo comienzo nos
+encuentre con muchos sueños por cumplir
+y momentos por compartir.</p>
+
+        <p class="signature">
+          Con todo mi cariño,<br>
+          Juliett ♡
+        </p>
+      </div>
+
+      <div class="flap"></div>
+      <div class="front"></div>
+
+      <div class="seal" id="seal">♥</div>
+
+    </div>
+  </div>
+
+  <div class="counter" id="counter">00 / 03</div>
+
+  <p class="message" id="message">
+    Pulsa el sobre para comenzar.
+  </p>
+
+  <div class="small-note">Made with love ♡</div>
+
+</main>
+
+<script>
+let step = 0;
+
+function openEnvelope() {
+
+  if (step >= 3) return;
+
+  step++;
+
+  const envelope = document.getElementById("envelope");
+  const seal = document.getElementById("seal");
+  const letter = document.getElementById("letter");
+  const message = document.getElementById("message");
+  const counter = document.getElementById("counter");
+  const area = document.getElementById("envelopeArea");
+
+  counter.textContent = "0" + step + " / 03";
+
+  if (step === 1) {
+    seal.classList.add("removed");
+    message.textContent = "El sello ya no guarda el secreto...";
+  }
+
+  if (step === 2) {
+    envelope.classList.add("open");
+    message.textContent = "Hay algo esperando dentro.";
+  }
+
+  if (step === 3) {
+    letter.classList.add("show");
+    message.textContent = "Una pequeña carta, escrita para ti.";
+    area.classList.add("done");
+  }
+}
+</script>
+
+</body>
+</html>
