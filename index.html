@@ -1,390 +1,443 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A letter for you ♡</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A letter for you ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: hidden;
-  background: #F8EEF0;
-  color: #805563;
-  font-family: 'Josefin Sans', sans-serif;
-  padding: 35px 15px;
-}
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F8EEF0;
+            color: #805563;
+            overflow-x: hidden;
+        }
 
-.container {
-  width: 100%;
-  max-width: 550px;
-  text-align: center;
-}
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+            text-align: center;
+        }
 
-.subtitle {
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #B98291;
-  margin-bottom: 15px;
-}
+        .subtitle {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #B98291;
+            margin-bottom: 10px;
+        }
 
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 8vw, 48px);
-  font-weight: 500;
-  margin-bottom: 12px;
-}
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin: 0;
+            color: #805563;
+        }
 
-.instruction {
-  font-size: 13px;
-  color: #967782;
-  line-height: 1.8;
-  margin-bottom: 55px;
-}
+        .instruction {
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #A77B87;
+            margin-top: 12px;
+            margin-bottom: 38px;
+        }
 
-/* SOBRE */
+        /* Área del sobre */
 
-.envelope-area {
-  position: relative;
-  width: min(320px, 85vw);
-  height: 215px;
-  margin: 0 auto 35px;
-  perspective: 1000px;
-  cursor: pointer;
-}
+        .envelope-area {
+            position: relative;
+            width: min(320px, 85vw);
+            height: 215px;
+            perspective: 1000px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-.envelope {
-  position: absolute;
-  inset: 0;
-  background: #E8C8CE;
-  border-radius: 5px;
-  box-shadow: 0 14px 35px #80556320;
-}
+        .envelope {
+            position: absolute;
+            inset: 0;
+            background: #E8C8CE;
+            border-radius: 5px;
+            box-shadow: 0 12px 28px rgba(128, 85, 99, 0.16);
+            overflow: visible;
+        }
 
-/* MOVIMIENTO */
+        /* Animación al hacer clic */
 
-.envelope-area.shake {
-  animation: gentleShake .55s ease;
-}
+        .envelope-area.shake {
+            animation: gentleShake 0.55s ease;
+        }
 
-@keyframes gentleShake {
-  0%, 100% {
-    transform: translateX(0) rotate(0);
-  }
-  20% {
-    transform: translateX(-5px) rotate(-1deg);
-  }
-  40% {
-    transform: translateX(5px) rotate(1deg);
-  }
-  60% {
-    transform: translateX(-3px) rotate(-.5deg);
-  }
-  80% {
-    transform: translateX(3px) rotate(.5deg);
-  }
-}
+        @keyframes gentleShake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-5px) rotate(-1deg);
+            }
+            40% {
+                transform: translateX(5px) rotate(1deg);
+            }
+            60% {
+                transform: translateX(-3px);
+            }
+            80% {
+                transform: translateX(3px);
+            }
+        }
 
-/* CARTA HORIZONTAL */
+        /* Tarjeta */
 
-.letter {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
-  width: min(390px, 94vw);
-  min-height: 225px;
-  height: auto;
-  padding: 22px 25px;
-  background: #FFF9F2;
-  border: 1px solid #E8DCD5;
-  box-shadow: 0 12px 30px #80556325;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -40%) scale(.88);
-  transition:
-    opacity .7s ease,
-    transform .9s cubic-bezier(.2,.8,.2,1),
-    visibility .7s;
-  overflow: visible;
-  text-align: left;
-}
+        .letter {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
 
-.letter.show {
-  z-index: 8;
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
-}
+            width: min(420px, 94vw);
+            min-height: 245px;
+            height: auto;
 
-.letter h2 {
-  font-family: 'Allura', cursive;
-  font-size: 30px;
-  font-weight: normal;
-  color: #B98291;
-  margin-bottom: 10px;
-}
+            padding: 20px 27px;
+            background: #FFF9F2;
+            border: 1px solid #E8DCD5;
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(90, 55, 65, 0.18);
 
-.letter .dedication {
-  font-family: 'Allura', cursive;
-  font-size: 20px;
-  line-height: 1.35;
-  color: #805563;
-  white-space: pre-line;
-}
+            font-family: 'Kalam', cursive;
+            text-align: left;
 
-.letter .signature {
-  margin-top: 15px;
-  text-align: right;
-  font-family: 'Allura', cursive;
-  font-size: 24px;
-  line-height: 1.3;
-  color: #B98291;
-}
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -40%) scale(0.88);
 
-/* SOLAPA */
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease,
+                visibility 0.7s ease;
+        }
 
-.flap {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-  background: #D9AEB9;
-  clip-path: polygon(0 0, 100% 0, 50% 57%);
-  transform-origin: top center;
-  transition: transform .8s ease;
-}
+        .letter.show {
+            z-index: 8;
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
 
-.envelope.open .flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
+        .letter h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 29px;
+            font-weight: 600;
+            margin: 0 0 9px;
+            color: #805563;
+        }
 
-/* FRENTE DEL SOBRE */
+        .letter .dedication {
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #805563;
+            margin: 0;
+            white-space: normal;
+        }
 
-.front {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  background: #E8C8CE;
-  clip-path: polygon(
-    0 0,
-    50% 55%,
-    100% 0,
-    100% 100%,
-    0 100%
-  );
-  pointer-events: none;
-}
+        .letter .closing {
+            font-family: 'Kalam', cursive;
+            font-size: 13px;
+            color: #805563;
+            margin: 12px 0 0;
+        }
 
-.front::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #DDB8C1;
-  clip-path: polygon(
-    0 100%,
-    50% 55%,
-    100% 100%
-  );
-}
+        .letter .signature {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            font-weight: 500;
+            text-align: right;
+            color: #805563;
+            margin: 0;
+        }
 
-/* SELLO */
+        /* Solapa del sobre */
 
-.seal {
-  position: absolute;
-  z-index: 7;
-  top: 47%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: #B98291;
-  color: #FFF9F2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-  box-shadow: 0 3px 8px #80556330;
-  transition: opacity .5s, transform .5s;
-}
+        .flap {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            background: #D9AEB9;
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
+            transform-origin: top center;
+            transition: transform 0.8s ease, z-index 0.1s 0.4s;
+            backface-visibility: hidden;
+        }
 
-.seal.removed {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1.8);
-  pointer-events: none;
-}
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
 
-/* INDICACIONES */
+        /* Parte frontal */
 
-.counter {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #B98291;
-  margin-bottom: 15px;
-}
+        .front {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: #E8C8CE;
+            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+        }
 
-.message {
-  font-size: 13px;
-  color: #967782;
-  min-height: 22px;
-  line-height: 1.7;
-}
+        .front::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #E2BDC6;
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+        }
 
-.small-note {
-  margin-top: 35px;
-  font-family: 'Allura', cursive;
-  color: #B98291;
-  font-size: 22px;
-}
+        /* Sello */
 
-/* CELULARES */
+        .seal {
+            position: absolute;
+            z-index: 7;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #B98291;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFF9F2;
+            font-size: 19px;
+            box-shadow: 0 3px 8px rgba(128, 85, 99, 0.18);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
 
-@media (max-width: 400px) {
-  .letter {
-    width: 94vw;
-    padding: 18px 16px;
-  }
+        .seal.removed {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.3);
+            pointer-events: none;
+        }
 
-  .letter .dedication {
-    font-size: 18px;
-  }
+        /* Indicaciones inferiores */
 
-  .letter h2 {
-    font-size: 27px;
-  }
+        .counter {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #B98291;
+            margin-top: 32px;
+        }
 
-  .letter .signature {
-    font-size: 22px;
-  }
-}
+        .message {
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #A77B87;
+            margin-top: 9px;
+            min-height: 22px;
+        }
 
-@media (prefers-reduced-motion: reduce) {
-  .envelope-area.shake {
-    animation: none;
-  }
+        .made-with-love {
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            font-weight: 500;
+            color: #B98291;
+            margin-top: 30px;
+            letter-spacing: 0.5px;
+        }
 
-  .letter,
-  .flap,
-  .seal {
-    transition-duration: .01ms;
-  }
-}
-</style>
+        /* Adaptación para celulares */
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 25px 10px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .instruction {
+                max-width: 290px;
+                font-size: 13px;
+                margin-bottom: 32px;
+            }
+
+            .letter {
+                width: 94vw;
+                min-height: 230px;
+                padding: 17px 18px;
+            }
+
+            .letter h2 {
+                font-size: 25px;
+                margin-bottom: 7px;
+            }
+
+            .letter .dedication {
+                font-size: 12px;
+                line-height: 1.45;
+            }
+
+            .letter .closing {
+                font-size: 12px;
+                margin-top: 9px;
+            }
+
+            .letter .signature {
+                font-size: 21px;
+            }
+
+            .made-with-love {
+                font-size: 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<main class="container">
+    <main class="container">
 
-  <div class="subtitle">A little surprise for you</div>
+        <p class="subtitle">A little surprise for you</p>
 
-  <h1>A letter for you</h1>
+        <h1>A letter for you</h1>
 
-  <p class="instruction">
-    Un pequeño fragmento de mi amor plasmado
-    en palabras que salen de mi corazón...
-    <br><br>
-    Pero primero tendrás que abrirlo.
-  </p>
-
-  <div class="envelope-area" id="envelopeArea"
-       onclick="openEnvelope()">
-
-    <div class="envelope" id="envelope">
-
-      <div class="letter" id="letter">
-
-        <h2>Para mi amado Matteo,</h2>
-
-        <p class="dedication">Me siento dichosa de haberte conocido. Cada noche al dormir y cada mañana al despertar no puedo evitar sentirme afortunada de que seas para mí.
-
-El año culmina y te amo incluso más que al inicio, pero menos que los días que aún nos faltan por vivir juntos.
-
-Te amo, Matteo. Te amo, te deseo y te necesito como el aire para respirar.</p>
-
-        <p class="signature">
-          Con todo mi amor,<br>
-          Julietth, la musa de tus versos. ♡
+        <p class="instruction">
+            Un pequeño fragmento de mi amor plasmado en palabras que salen de mi corazón...
         </p>
 
-      </div>
+        <!-- Sobre interactivo -->
 
-      <div class="flap"></div>
-      <div class="front"></div>
+        <div class="envelope-area" id="envelopeArea" onclick="openEnvelope()">
 
-      <div class="seal" id="seal">♥</div>
+            <div class="envelope" id="envelope">
 
-    </div>
-  </div>
+                <!-- Tarjeta -->
 
-  <div class="counter" id="counter">00 / 03</div>
+                <div class="letter" id="letter">
 
-  <p class="message" id="message">
-    Pulsa el sobre para comenzar.
-  </p>
+                    <h2>Para mi amado Matteo,</h2>
 
-  <div class="small-note">Made with love ♡</div>
+                    <p class="dedication">
+                        Me siento dichosa de haberte conocido. Cada noche al dormir y cada mañana al despertar no puedo evitar sentirme afortunada de que seas para mí. El año culmina y te amo incluso más que al inicio, pero menos que los días que aún nos faltan por vivir juntos. Te amo, Matteo. Te amo, te deseo y te necesito como el aire para respirar.
+                    </p>
 
-</main>
+                    <p class="closing">Con todo mi amor,</p>
 
-<script>
-let step = 0;
+                    <p class="signature">
+                        Julietth, la musa de tus versos. ♡
+                    </p>
 
-function openEnvelope() {
+                </div>
 
-  if (step >= 3) return;
+                <!-- Solapa -->
 
-  step++;
+                <div class="flap"></div>
 
-  const area = document.getElementById("envelopeArea");
-  const envelope = document.getElementById("envelope");
-  const seal = document.getElementById("seal");
-  const letter = document.getElementById("letter");
-  const message = document.getElementById("message");
-  const counter = document.getElementById("counter");
+                <!-- Parte frontal -->
 
-  // Sacudida suave al tocar el sobre
-  area.classList.remove("shake");
-  void area.offsetWidth;
-  area.classList.add("shake");
+                <div class="front"></div>
 
-  counter.textContent = "0" + step + " / 03";
+                <!-- Sello -->
 
-  if (step === 1) {
-    seal.classList.add("removed");
-    message.textContent =
-      "El sello ya no guarda el secreto...";
-  }
+                <div class="seal" id="seal">♥</div>
 
-  if (step === 2) {
-    envelope.classList.add("open");
-    message.textContent =
-      "Hay algo esperando dentro.";
-  }
+            </div>
+        </div>
 
-  if (step === 3) {
-    letter.classList.add("show");
-    message.textContent =
-      "Una pequeña carta, escrita para ti.";
-    area.style.cursor = "default";
-  }
-}
-</script>
+        <p class="counter" id="counter">00 / 03</p>
+
+        <p class="message" id="message">
+            Haz clic para descubrir tu sorpresa ♡
+        </p>
+
+        <p class="made-with-love">
+            Made with love ♡
+        </p>
+
+    </main>
+
+    <script>
+        let step = 0;
+
+        const area = document.getElementById("envelopeArea");
+        const envelope = document.getElementById("envelope");
+        const seal = document.getElementById("seal");
+        const letter = document.getElementById("letter");
+        const counter = document.getElementById("counter");
+        const message = document.getElementById("message");
+
+        function openEnvelope() {
+
+            if (step >= 3) return;
+
+            step++;
+
+            // Pequeño movimiento del sobre en cada clic
+            area.classList.remove("shake");
+            void area.offsetWidth;
+            area.classList.add("shake");
+
+            // Actualizar contador
+            counter.textContent = "0" + step + " / 03";
+
+            if (step === 1) {
+
+                // Primer clic: desaparece el sello
+                seal.classList.add("removed");
+
+                message.textContent = "Una pequeña sorpresa espera por ti...";
+
+            } else if (step === 2) {
+
+                // Segundo clic: se abre la solapa
+                envelope.classList.add("open");
+
+                message.textContent = "Hay algo que quiero compartir contigo ♡";
+
+            } else if (step === 3) {
+
+                // Tercer clic: aparece la tarjeta
+                letter.classList.add("show");
+
+                message.textContent = "Con todo mi amor, para ti. ♡";
+
+                area.style.cursor = "default";
+            }
+        }
+    </script>
 
 </body>
 </html>
